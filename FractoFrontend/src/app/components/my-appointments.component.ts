@@ -1,0 +1,5 @@
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../services/api.service';
+import { ActivatedRoute } from '@angular/router';
+@Component({template:`<h2>My Appointments</h2><div *ngFor="let a of appts"><div>{{a.appointmentDate | date}} {{a.timeSlot}} - {{a.doctor?.name}}</div><button (click)="cancel(a.appointmentId)">Cancel</button></div>`})
+export class MyAppointmentsComponent implements OnInit { appts:any[]=[]; userId:number=0; constructor(private api:ApiService, private route:ActivatedRoute){} ngOnInit(){ const u = JSON.parse(localStorage.getItem('user')||'null'); if(u) this.userId=u.userId; if(this.userId) this.api.myAppointments(this.userId).subscribe((r:any)=> this.appts=r); } cancel(id:number){ this.api.cancelAppointment(id).subscribe(()=> this.appts = this.appts.filter(a=> a.appointmentId!==id)); } }

@@ -1,0 +1,4 @@
+import { Component } from '@angular/core';
+import { ApiService } from '../services/api.service';
+@Component({template:`<h2>Search Doctors</h2><div><input [(ngModel)]="city" placeholder="City"><select [(ngModel)]="spec"><option *ngFor="let s of specs" [value]="s.specializationId">{{s.name}}</option></select><input type="date" [(ngModel)]="date"><button (click)="search()">Search</button></div><app-doctor-list [doctors]="doctors"></app-doctor-list>`})
+export class SearchComponent { specs:any[]=[]; doctors:any[]=[]; city=''; spec:any=''; date=''; constructor(private api:ApiService){ this.api.getSpecializations().subscribe((r:any)=> this.specs=r); } search(){ const params:any={}; if(this.city) params.city=this.city; if(this.spec) params.specializationId=this.spec; this.api.searchDoctors(params).subscribe((r:any)=> this.doctors=r); } }
